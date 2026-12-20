@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <title>FileFly</title>
+</head>
+<body>
+    <h1 class="text1">FileFly</h1>
+    <p class="text2">Welcome to FileFly</p>
+    <p class="text2">What are you looking for?</p>
+    <button class="button1" data-action="list">List files</button>
+    <button class="button1" data-action="upload">Upload file</button>
+    <button class="button1" data-action="delete">Delete file</button>
+    <p id="status" role="status"></p>
+    <ul id="files"></ul>
+    <button id="disconnect" hidden>Disconnect</button>
+</body>
+</html>

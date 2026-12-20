@@ -1,0 +1,33 @@
+name: FileFly checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Show what triggered this run
+        run: |
+          echo "Branch or tag: $GITHUB_REF_NAME"
+          echo "Started by: $GITHUB_ACTOR"
+
+      - name: Check the app files
+        run: |
+          for file in App/FileFlyApp.swift App/UI/index.html App/UI/style.css App/UI/script.js; do
+            echo "Checking $file"
+            test -s "$file"
+          done
+
+      - name: Check JavaScript syntax
+        run: node --check App/UI/script.js
+
+      - name: Check Swift syntax
+        run: find App -name '*.swift' -type f -exec swiftc -frontend -parse {} +

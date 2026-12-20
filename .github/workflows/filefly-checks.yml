@@ -27,7 +27,7 @@ jobs:
           done
 
       - name: Check JavaScript syntax
-        run: node --check App/UI/script.js
+        run: node --check App/UI/missing.js
 
       - name: Check Swift syntax
         run: find App -name '*.swift' -type f -exec swiftc -frontend -parse {} +

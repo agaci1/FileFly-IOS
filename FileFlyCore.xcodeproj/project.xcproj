@@ -13,31 +13,103 @@
   "files": [
     {
       "kind": "folder",
-      "path": "FileFlyCore",
+      "path": "App",
       "target-membership": [
-        "FileFlyCore",
+        "FileFly",
       ],
       "membership-exceptions": [
         {
           "target": "FileFlyCore",
-          "public-headers": [
-            "FileFlyCore.h",
+          "inclusions": [
+            "Authentication/FileRunAuth.swift",
+            "ContentView.swift",
+            "Shared/FileRunClient.swift",
+            "UI/index.html",
+            "UI/script.js",
+            "UI/style.css",
+          ],
+        }, {
+          "target": "FileFlyCli",
+          "inclusions": [
+            "Shared/FileRunClient.swift",
           ],
         },
       ],
-    },
-    { "kind": "folder", "path": "FileFlyCoreTests", "target-membership": [ "FileFlyCoreTests" ] },
-    {
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
+        { "path": "<PRODUCTS>/FileFly.app", "id": "EA1D414710AF4AB89A350002", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/FileFlyCore.framework", "id": "BFF1BA9130D020D70074F27E", "type": "wrapper.framework", "index": false, "target-membership": [ "FileFlyCoreTests/frameworks" ] },
         { "path": "<PRODUCTS>/FileFlyCoreTests.xctest", "id": "BFF1BA9C30D020D70074F27E", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/FileFlyCli", "id": "BFF1BABB30D0264E0074F27E", "type": "compiled.mach-o.executable", "index": false },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "FileFlyCore 2",
+      "target-membership": [
+        "FileFly",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "FileFly",
+          "exclusions": [
+            "FileFlyCli/BrowserAuth.swift",
+            "FileFlyCli/main.swift",
+            "FileFlyCoreTests/FileFlyCoreTests.m",
+            "FileFlyCoreTests/FileRunTests.swift",
+          ],
+        }, {
+          "target": "FileFlyCore",
+          "public-headers": [
+            "FileFlyCore/FileFlyCore.h",
+          ],
+          "inclusions": [
+            "FileFlyCore/FileFlyCore.docc",
+            "FileFlyCore/FileFlyCore.h",
+          ],
+        }, {
+          "target": "FileFlyCoreTests",
+          "inclusions": [
+            "FileFlyCoreTests/FileFlyCoreTests.m",
+            "FileFlyCoreTests/FileRunTests.swift",
+          ],
+        }, {
+          "target": "FileFlyCli",
+          "inclusions": [
+            "FileFlyCli/BrowserAuth.swift",
+            "FileFlyCli/main.swift",
+          ],
+        },
       ],
     },
   ],
   "targets": [
     {
+      "name": "FileFly",
+      "id": "EA1D414710AF4AB89A350001",
+      "product": "Products/FileFly.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Connect to your FileRun server on the local network.",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.example.FileFly",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
       "name": "FileFlyCore",
       "id": "BFF1BA9030D020D70074F27E",
       "product": "Products/FileFlyCore.framework",
@@ -73,6 +145,7 @@
         "SKIP_INSTALL": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
       },
     }, {
@@ -98,7 +171,37 @@
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
+        "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
+      "name": "FileFlyCli",
+      "id": "BFF1BABA30D0264E0074F27E",
+      "product": "Products/FileFlyCli",
+      "product-type": "tool",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        {
+          "kind": "copy",
+          "name": "Copy Files",
+          "relative-path": "/usr/share/man/man1/",
+          "scope": "install",
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "DEVELOPMENT_TEAM": "UY626LYCT3",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "MACOSX_DEPLOYMENT_TARGET": "27.2",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "macosx",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+        "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
       },
     },
   ],
@@ -168,4 +271,5 @@
     "VERSION_INFO_PREFIX": "",
   },
   "last-upgrade": "27.2",
+  "last-swift-update": "27.2",
 }

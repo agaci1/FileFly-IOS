@@ -28,7 +28,14 @@ enum Network {
 
     static func checked(_ result: (Data, URLResponse)) throws -> Data {
         guard let response = result.1 as? HTTPURLResponse else { throw FileRunError.invalidResponse }
-        guard (200..<300).contains(response.statusCode) else { throw FileRunError.http(response.statusCode) }
+        guard (200..<300).contains(response.statusCode) else {
+            if let json = try? JSONSerialization.jsonObject(with: result.0) as? [String: Any] {
+                print("Error:", json["error"] ?? "Unknown")
+                print("Description:", json["error_description"] ?? "No description")
+            }
+
+            throw FileRunError.http(response.statusCode)
+        }
         return result.0
     }
 }

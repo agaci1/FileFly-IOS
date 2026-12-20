@@ -105,7 +105,8 @@ struct ContentView: UIViewRepresentable {
 
         private func loginOptions(_ presenter: UIViewController) async throws -> FileRunAuth? {
             let env = ProcessInfo.processInfo.environment
-            let callback = URL(string: "com.example.filefly://oauth/callback")!
+            let callback = URL(string: "com.filefly.ios://oauth/callback")!
+            let redirectURI = URL(string: "https://192.168.1.11:8443/filefly/oauth/callback")!
             let alert = UIAlertController(title: "Connect to FileRun", message: "Enter your HTTPS base URL and OAuth client ID.", preferredStyle: .alert)
             alert.addTextField {
                 $0.placeholder = "https://server.example"
@@ -123,8 +124,7 @@ struct ContentView: UIViewRepresentable {
             guard let fields = alert.textFields, let url = URL(string: fields[0].text ?? "") else {
                 throw FileRunError.invalidConfiguration
             }
-            return try FileRunAuth(server: url, clientID: fields[1].text ?? "", callback: callback,
-                                   scope: "list upload delete")
+            return try FileRunAuth(server: url, clientID: fields[1].text ?? "", callback: callback, redirectURI: redirectURI, scope: "list upload delete")
         }
 
         private func confirm(_ name: String, _ presenter: UIViewController) async -> Bool {

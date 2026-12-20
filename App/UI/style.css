@@ -1,0 +1,38 @@
+body {
+    margin: 6vw auto;
+    width: min(90%, 42rem);
+    font-family: serif;
+}
+.text1 {
+    font-size: clamp(56px, 17vw, 100px);
+    color: blueviolet;
+    margin: 0;
+}
+.text2 {
+    font-size: clamp(24px, 7vw, 50px);
+    color: blue;
+    margin: .5em 0;
+}
+button {
+    font: inherit;
+    color: green;
+    background: white;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 44px;
+}
+.button1 {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: clamp(24px, 6vw, 36px);
+}
+button:disabled { opacity: .5; }
+ul { list-style: none; padding: 0; }
+li {
+    overflow-wrap: anywhere;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+li button { color: firebrick; width: 100%; text-align: left; }

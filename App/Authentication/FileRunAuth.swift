@@ -7,11 +7,12 @@ public struct FileRunAuth {
     let base: URL
     let clientID: String
     let callback: URL
+    let redirectURI: URL
     let scope: String
 
     // Step 1. Use a trusted registration supplied by the app, never a secret
     // paired with an arbitrary user-entered address.
-    public init(server: URL, clientID: String, callback: URL, scope: String = "list") throws {
+    public init(server: URL, clientID: String, callback: URL, redirectURI: URL, scope: String = "list") throws {
         guard server.scheme?.lowercased() == "https", server.host != nil,
               server.user == nil, server.password == nil, server.query == nil, server.fragment == nil,
               let scheme = callback.scheme, scheme.contains("."), callback.host != nil,
@@ -22,13 +23,16 @@ public struct FileRunAuth {
         self.base = server
         self.clientID = clientID
         self.callback = callback
+        self.redirectURI = redirectURI
         self.scope = scope
     }
 
     // Step 2. Generate separate random values for state and the private verifier.
     static func encoded(_ bytes: Data) -> String {
-        bytes.base64EncodedString().replacingOccurrences(of: "+", with: "-")
-            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        bytes.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
     }
 
     static func randomValue() -> String {
@@ -37,18 +41,34 @@ public struct FileRunAuth {
 
     // Step 3. Send the hash now and prove possession of the verifier later.
     static func challenge(_ verifier: String) -> String {
-        encoded(Data(SHA256.hash(data: Data(verifier.utf8))))
+        encoded(
+            Data(
+                SHA256.hash(
+                    data: Data(verifier.utf8)
+                )
+            )
+        )
     }
 
     func authorizationURL(state: String, verifier: String) throws -> URL {
-        var parts = URLComponents(url: base.appendingPathComponent("oauth2/authorize", isDirectory: true),
-                                  resolvingAgainstBaseURL: false)
+        var parts = URLComponents(
+            url: base.appendingPathComponent("oauth2/authorize", isDirectory: true),
+            resolvingAgainstBaseURL: false
+        )
         parts?.percentEncodedQuery = Network.form([
-            ("response_type", "code"), ("client_id", clientID), ("redirect_uri", callback.absoluteString),
-            ("scope", scope), ("state", state), ("code_challenge", Self.challenge(verifier)),
+            ("response_type", "code"),
+            ("client_id", clientID),
+            ("redirect_uri", redirectURI.absoluteString),
+            ("scope", scope),
+            ("state", state),
+            ("code_challenge", Self.challenge(verifier)),
             ("code_challenge_method", "S256")
         ])
-        guard let url = parts?.url else { throw FileRunError.invalidConfiguration }
+        guard let
+                rl = parts?.url
+        else {
+            throw FileRunError.invalidConfiguration
+        }
         return url
     }
 
@@ -84,7 +104,7 @@ public struct FileRunAuth {
 
         // Step 6. Exchange the short-lived code directly with the registered server.
         var fields = [("grant_type", "authorization_code"), ("client_id", clientID),
-                      ("redirect_uri", callback.absoluteString), ("code", authorizationCode),
+                      ("redirect_uri", redirectURI.absoluteString), ("code", authorizationCode),
                       ("code_verifier", verifier)]
         #if DEBUG && targetEnvironment(simulator)
         // Local testing only. Never put a client secret in the shipped app.
@@ -95,7 +115,9 @@ public struct FileRunAuth {
             fields.append(("client_secret", secret))
         }
         #endif
-        var request = URLRequest(url: base.appendingPathComponent("oauth2/token", isDirectory: true))
+        var request = URLRequest(
+            url: base.appendingPathComponent("oauth2/token", isDirectory: true)
+        )
         request.httpMethod = "POST"
         request.timeoutInterval = 30
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")

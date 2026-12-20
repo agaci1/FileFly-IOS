@@ -31,3 +31,19 @@ jobs:
 
       - name: Check Swift syntax
         run: find App -name '*.swift' -type f -exec swiftc -frontend -parse {} +
+        
+      - name: Report successful checks
+        if: success()
+        run: echo "All FileFly checks passed!"
+
+      - name: Report failed checks
+        if: failure()
+        run: echo "FileFly checks failed!"
+
+      - name: Pipeline summary
+        if: always()
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Triggered by: $GITHUB_ACTOR"
+          echo "Pipeline completed"
